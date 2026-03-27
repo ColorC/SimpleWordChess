@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/game_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/grid_renderer_3d.gd" id="2_rnd"]
+
+[sub_resource type="Environment" id="env_crt"]
+background_mode = 1
+background_color = Color(0.02, 0.03, 0.02, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+glow_enabled = true
+glow_levels/1 = 1.0
+glow_levels/2 = 1.0
+glow_levels/3 = 0.0
+glow_levels/4 = 0.0
+glow_levels/5 = 0.0
+glow_levels/6 = 0.0
+glow_levels/7 = 0.0
+glow_intensity = 0.4
+glow_strength = 0.8
+glow_bloom = 0.02
+glow_blend_mode = 0
+
+[node name="Main" type="Node"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("env_crt")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 15, 0)
+projection = 1
+size = 22.0
+current = true
+
+[node name="GridRenderer3D" type="Node3D" parent="."]
+script = ExtResource("2_rnd")
